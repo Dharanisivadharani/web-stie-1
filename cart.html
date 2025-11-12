@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Electronics | Cart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f8fb;
+      margin: 0;
+      color: #333;
+    }
+
+    /* 🌟 Navbar */
+    nav {
+      background: linear-gradient(90deg, #70B2B2, #9ECFD4);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav ul li a:hover {
+      color: #e8fdfd;
+    }
+
+    .profile-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .profile-icon img {
+      width: 26px;
+      height: 26px;
+    }
+    .profile-icon:hover { transform: scale(1.1); }
+
+    .cart-badge {
+      background: red;
+      color: white;
+      border-radius: 50%;
+      padding: 2px 7px;
+      font-size: 12px;
+      position: relative;
+      top: -8px;
+      left: -8px;
+    }
+
+    /* 👤 Profile popup */
+    .profile-popup {
+      position: absolute;
+      top: 70px;
+      right: 40px;
+      background: white;
+      color: #333;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      width: 240px;
+      padding: 18px;
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+      z-index: 999;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .profile-popup h4 { margin: 0 0 6px; font-size: 17px; color: #009688; }
+    .profile-popup p { font-size: 14px; margin-bottom: 10px; color: #555; }
+    .logout-btn {
+      background: linear-gradient(90deg, #70B2B2, #9ECFD4);
+      border: none;
+      color: white;
+      border-radius: 6px;
+      padding: 8px 12px;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .logout-btn:hover { background: #5ea0a0; }
+
+    /* 🛒 Cart Content */
+    .container {
+      padding: 50px 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #009688;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+    .cart-items {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+    }
+    .cart-item img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .item-details {
+      flex: 1;
+      text-align: left;
+      padding-left: 20px;
+    }
+    .item-details h4 {
+      margin: 0 0 5px;
+      font-size: 18px;
+    }
+    .item-details p {
+      margin: 0;
+      color: #009688;
+      font-weight: 600;
+    }
+    .remove-btn {
+      background: #ff4444;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .remove-btn:hover { background: #cc0000; }
+
+    .total {
+      text-align: right;
+      margin-top: 25px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #009688;
+    }
+
+    .checkout-btn {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: linear-gradient(90deg, #70B2B2, #9ECFD4);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .checkout-btn:hover {
+      transform: scale(1.05);
+      background: #5ea0a0;
+    }
+
+    .empty-msg {
+      color: #777;
+      font-size: 18px;
+      margin-top: 20px;
+    }
+
+    /* ✅ Toast Message */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #009688;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: 0.4s;
+      z-index: 1000;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- 🌟 Navbar -->
+  <nav>
+    <div class="logo">Modern Electronics</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="brand.html">Brands</a></li>
+      <li><a href="cart.html">Cart <span id="cartCount" class="cart-badge">0</span></a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>
+        <div class="profile-icon" id="profileBtn">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile">
+        </div>
+      </li>
+    </ul>
+
+    <!-- Profile Popup -->
+    <div class="profile-popup" id="profilePopup">
+      <h4 id="userName">Sai Dharani</h4>
+      <p id="userEmail">sai.dharani@example.com</p>
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- 🛒 Cart Section -->
+  <div class="container">
+    <h1>Your Shopping Cart</h1>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="total" id="cartTotal"></div>
+    <button <a href="checkout.html">Proceed to Checkout</a>></button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const profileBtn = document.getElementById("profileBtn");
+    const profilePopup = document.getElementById("profilePopup");
+    profileBtn.addEventListener("click", () => {
+      profilePopup.style.display = profilePopup.style.display === "block" ? "none" : "block";
+    });
+    document.addEventListener("click", e => {
+      if (!profileBtn.contains(e.target) && !profilePopup.contains(e.target)) {
+        profilePopup.style.display = "none";
+      }
+    });
+    function logoutUser() {
+      alert("You have logged out successfully!");
+      profilePopup.style.display = "none";
+    }
+
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+    const cartCount = document.getElementById("cartCount");
+    const toast = document.getElementById("toast");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+
+    function loadCart() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cartCount.textContent = cart.length;
+      cartItems.innerHTML = "";
+      if (cart.length === 0) {
+        cartItems.innerHTML = "<p class='empty-msg'>Your cart is empty 🛍️</p>";
+        cartTotal.textContent = "";
+        checkoutBtn.style.display = "none";
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price;
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <div class="item-details">
+            <h4>${item.name}</h4>
+            <p>₹${item.price.toLocaleString()}</p>
+          </div>
+          <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+        `;
+        cartItems.appendChild(div);
+      });
+      cartTotal.textContent = "Total: ₹" + total.toLocaleString();
+      checkoutBtn.style.display = "inline-block";
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const removed = cart.splice(index, 1)[0];
+      localStorage.setItem("cart", JSON.stringify(cart));
+      showToast(`${removed.name} removed from cart`);
+      loadCart();
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    checkoutBtn.addEventListener("click", () => {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      if (cart.length === 0) return showToast("Your cart is empty!");
+      showToast("✅ Checkout successful! Thank you for shopping.");
+      localStorage.removeItem("cart");
+      setTimeout(() => location.reload(), 1800);
+    });
+
+    loadCart();
+  </script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout — Modern Electronics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f8fb;
+      margin: 0;
+      color: #333;
+    }
+
+    /* 🌟 Navbar */
+    nav {
+      background: linear-gradient(90deg, #70B2B2, #9ECFD4);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav ul li a:hover { color: #e8fdfd; }
+
+    .profile-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .profile-icon img {
+      width: 26px;
+      height: 26px;
+    }
+    .profile-icon:hover { transform: scale(1.1); }
+
+    /* 👤 Profile popup */
+    .profile-popup {
+      position: absolute;
+      top: 70px;
+      right: 40px;
+      background: white;
+      color: #333;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      width: 240px;
+      padding: 18px;
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+      z-index: 999;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .profile-popup h4 { margin: 0 0 6px; font-size: 17px; color: #009688; }
+    .profile-popup p { font-size: 14px; margin-bottom: 10px; color: #555; }
+    .logout-btn {
+      background: linear-gradient(90deg, #70B2B2, #9ECFD4);
+      border: none;
+      color: white;
+      border-radius: 6px;
+      padding: 8px 12px;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .logout-btn:hover { background: #5ea0a0; }
+
+    /* 🧾 Checkout Layout */
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+      padding: 40px;
+    }
+    h2 {
+      color: #009688;
+      margin-bottom: 25px;
+      font-size: 26px;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      font-family: 'Poppins', sans-serif;
+      resize: none;
+    }
+    textarea { height: 80px; }
+    label { font-size: 14px; }
+    .btn {
+      background: linear-gradient(90deg, #70B2B2, #9ECFD4);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover { transform: scale(1.05); background: #5ea0a0; }
+
+    .checkout-grid {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .checkout-form {
+      flex: 1;
+      min-width: 300px;
+    }
+    .order-summary {
+      width: 340px;
+      background: #f8fdfd;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      height: fit-content;
+    }
+    .order-summary h3 {
+      color: #009688;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .summary-total {
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+      margin-top: 10px;
+      font-weight: 600;
+      color: #009688;
+    }
+
+    /* ✅ Toast */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #009688;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: 0.4s;
+      z-index: 1000;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- 🌟 Navbar -->
+  <nav>
+    <div class="logo">Modern Electronics</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="brand.html">Brands</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>
+        <div class="profile-icon" id="profileBtn">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Profile">
+        </div>
+      </li>
+    </ul>
+
+    <div class="profile-popup" id="profilePopup">
+      <h4 id="userName">Sai Dharani</h4>
+      <p id="userEmail">sai.dharani@example.com</p>
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2>Checkout</h2>
+    <div class="checkout-grid">
+      <div class="checkout-form">
+        <form id="checkoutForm">
+          <input name="name" placeholder="Full name" required>
+          <input name="email" type="email" placeholder="Email" required>
+          <input name="phone" placeholder="Phone" required>
+          <textarea name="address" placeholder="Address" required></textarea>
+
+          <div>
+            <label><input type="radio" name="payment" value="cod" checked> Cash on Delivery</label> &nbsp;
+            <label><input type="radio" name="payment" value="upi"> UPI</label> &nbsp;
+            <label><input type="radio" name="payment" value="card"> Card</label>
+          </div>
+
+          <button class="btn" type="submit">Place Order</button>
+        </form>
+      </div>
+
+      <aside class="order-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-row"><div>Subtotal:</div><div id="cartSummary">₹0</div></div>
+        <div class="summary-row"><div>Delivery:</div><div>Free</div></div>
+        <div class="summary-row summary-total"><div>Total:</div><div id="finalTotal">₹0</div></div>
+        <p style="font-size:13px;color:#777;margin-top:10px;">Payment: COD / UPI / Card (simulated)</p>
+      </aside>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // 🌟 Profile Popup
+    const profileBtn = document.getElementById("profileBtn");
+    const profilePopup = document.getElementById("profilePopup");
+    profileBtn.addEventListener("click", () => {
+      profilePopup.style.display = profilePopup.style.display === "block" ? "none" : "block";
+    });
+    document.addEventListener("click", e => {
+      if (!profileBtn.contains(e.target) && !profilePopup.contains(e.target)) {
+        profilePopup.style.display = "none";
+      }
+    });
+    function logoutUser() {
+      alert("Logged out successfully!");
+      profilePopup.style.display = "none";
+    }
+
+    // 🧾 Checkout Logic
+    const total = localStorage.getItem("checkoutTotal") || 0;
+    document.getElementById("cartSummary").textContent = "₹" + Number(total).toLocaleString();
+    document.getElementById("finalTotal").textContent = "₹" + Number(total).toLocaleString();
+
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function doCheckout(e) {
+      e.preventDefault();
+      const form = e.target;
+      const name = form.name.value;
+      const pay = form.payment.value.toUpperCase();
+      localStorage.removeItem("cart");
+      localStorage.removeItem("checkoutTotal");
+      showToast(`✅ Thank you ${name}! Order placed using ${pay}.`);
+      setTimeout(() => window.location.href = "index.html", 2200);
+    }
+
+    document.getElementById("checkoutForm").addEventListener("submit", doCheckout);
+  </script>
+</body>
+</html>
